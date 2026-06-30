@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMPLORA - Relógios Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>TEMPLORA</h1>
+        <p>O tempo com personalidade.</p>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#produtos">Relógios</a>
+            <a href="#carrinho">Carrinho</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <!-- BANNER -->
+    <section id="inicio">
+
+        <h2>Relógios Exclusivos Para Você</h2>
+
+        <p>
+            Elegância, qualidade e sofisticação em cada detalhe.
+        </p>
+
+        <button onclick="document.getElementById('produtos').scrollIntoView()">
+            Ver Relógios
+        </button>
+
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos">
+
+        <h2>Nossos Relógios</h2>
+
+        <!-- PRODUTO 1 -->
+        <div class="produto">
+
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500"
+                alt="Relógio Clássico">
+
+            <h3>Relógio Clássico</h3>
+
+            <p>Design elegante para qualquer ocasião.</p>
+
+            <h4>R$ 299,90</h4>
+
+            <button onclick="adicionarCarrinho('Relógio Clássico',299.90)">
+                Adicionar ao Carrinho
+            </button>
+
+        </div>
+
+        <!-- PRODUTO 2 -->
+        <div class="produto">
+
+            <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500"
+                alt="Relógio Luxo">
+
+            <h3>Relógio Luxo</h3>
+
+            <p>Acabamento premium e visual sofisticado.</p>
+
+            <h4>R$ 499,90</h4>
+
+            <button onclick="adicionarCarrinho('Relógio Luxo',499.90)">
+                Adicionar ao Carrinho
+            </button>
+
+        </div>
+
+        <!-- PRODUTO 3 -->
+        <div class="produto">
+
+            <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500"
+                alt="Relógio Esportivo">
+
+            <h3>Relógio Esportivo</h3>
+
+            <p>Resistente e moderno para o dia a dia.</p>
+
+            <h4>R$ 399,90</h4>
+
+            <button onclick="adicionarCarrinho('Relógio Esportivo',399.90)">
+                Adicionar ao Carrinho
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- CARRINHO -->
+    <section id="carrinho">
+
+        <h2>Carrinho de Compras</h2>
+
+        <ul id="listaCarrinho"></ul>
+
+        <h3>
+            Total:
+            R$
+            <span id="total">0.00</span>
+        </h3>
+
+        <button onclick="finalizarWhatsApp()">
+            Finalizar Pedido no WhatsApp
+        </button>
+
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+
+        <h2>Fale Conosco</h2>
+
+        <p>
+            Tire dúvidas ou faça pedidos diretamente pelo WhatsApp.
+        </p>
+
+        <!-- TROQUE PELO SEU NÚMERO -->
+        <a href="https://wa.me/5599999999999" target="_blank">
+            <button>
+                Abrir WhatsApp
+            </button>
+        </a>
+
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+
+        <h3>TEMPLORA</h3>
+
+        <p>
+            © 2026 Todos os direitos reservados.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        let carrinho = [];
+        let total = 0;
+
+        function adicionarCarrinho(nome, preco){
+
+            carrinho.push({
+                nome:nome,
+                preco:preco
+            });
+
+            total += preco;
+
+            atualizarCarrinho();
+
+            alert(nome + " adicionado ao carrinho!");
+
+        }
+
+        function atualizarCarrinho(){
+
+            let lista =
+            document.getElementById("listaCarrinho");
+
+            lista.innerHTML = "";
+
+            carrinho.forEach(item => {
+
+                let li =
+                document.createElement("li");
+
+                li.innerHTML =
+                item.nome +
+                " - R$ " +
+                item.preco.toFixed(2);
+
+                lista.appendChild(li);
+
+            });
+
+            document.getElementById("total")
+            .innerHTML =
+            total.toFixed(2);
+
+        }
+
+        function finalizarWhatsApp(){
+
+            if(carrinho.length === 0){
+
+                alert("Seu carrinho está vazio!");
+
+                return;
+
+            }
+
+            let mensagem =
+            "Olá, gostaria de comprar:%0A%0A";
+
+            carrinho.forEach(item => {
+
+                mensagem +=
+                "- " +
+                item.nome +
+                " (R$ " +
+                item.preco.toFixed(2) +
+                ")%0A";
+
+            });
+
+            mensagem +=
+            "%0ATotal: R$ " +
+            total.toFixed(2);
+
+            /* TROQUE PELO SEU NÚMERO */
+            let numero =
+            "55+9984884031";
+
+            window.open(
+                "https://wa.me/" +
+                numero +
+                "?text=" +
+                mensagem,
+                "_blank"
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
